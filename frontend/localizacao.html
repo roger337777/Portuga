@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080808" />
+    <meta name="description" content="Encontre a Barbearia Portuga em Manaus." />
+    <title>Localização — Portuga</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/pages.css" />
+  </head>
+  <body class="detail-page">
+    <header class="page-header">
+      <a class="page-brand" href="/" aria-label="Voltar ao início da Portuga"><span>P</span> PORTUGA</a>
+      <a class="back-home" href="/">← Início</a>
+    </header>
+    <main class="page-main location-main">
+      <p class="page-eyebrow">ESTAMOS TE ESPERANDO</p>
+      <h1 class="page-title">Encontre a <em>Portuga.</em></h1>
+      <p class="page-intro">Estamos em Manaus — AM. Explore o mapa aqui mesmo e abra as direções em uma nova aba quando quiser.</p>
+      <div class="map-frame">
+        <iframe
+          title="Mapa da Barbearia Portuga em Manaus"
+          src="https://maps.google.com/maps?q=-3.0616602%2C-59.9384468&z=17&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <a
+        class="page-action"
+        href="https://www.google.com/maps/dir/?api=1&destination=-3.0616602%2C-59.9384468"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Abrir localização no mapa <span aria-hidden="true">↗</span></a>
+      <p class="coordinates">-3.0616602, -59.9384468</p>
+    </main>
+    <footer class="page-footer">© <span id="current-year"></span> Barbearia Portuga</footer>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

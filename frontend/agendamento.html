@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#11100f" />
+    <meta name="description" content="Crie sua conta ou entre para agendar na Barbearia Portuga." />
+    <title>Agendamento — Portuga</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/pages.css" />
+    <link rel="stylesheet" href="/booking.css" />
+    <script src="/booking.js" defer></script>
+  </head>
+  <body class="booking-page">
+    <header class="booking-header">
+      <a class="page-brand" href="/" aria-label="Voltar ao início da Portuga"><span>P</span> PORTUGA</a>
+      <a class="back-home" href="/">← Início</a>
+    </header>
+    <main class="booking-main">
+      <section class="booking-card" id="auth-panel" aria-labelledby="booking-title">
+        <p class="booking-eyebrow">BARBEARIA PORTUGA</p>
+        <h1 id="booking-title">Agendamento<br />simples e rápido</h1>
+        <p class="booking-description">Crie sua conta ou entre para escolher um serviço e reservar seu horário.</p>
+        <div class="auth-tabs" role="tablist" aria-label="Acesso à conta">
+          <button class="auth-tab is-active" id="register-tab" type="button" role="tab" aria-selected="true">Criar uma conta</button>
+          <button class="auth-tab" id="login-tab" type="button" role="tab" aria-selected="false">Fazer login</button>
+        </div>
+        <form id="register-form" class="auth-form">
+          <label>Seu nome<input name="name" type="text" autocomplete="name" maxlength="80" required /></label>
+          <label>E-mail<input name="email" type="email" autocomplete="email" maxlength="254" required /></label>
+          <label>Senha <span class="field-hint">(mínimo de 8 caracteres)</span><input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required /></label>
+          <button class="booking-submit" type="submit">Criar conta</button>
+        </form>
+        <form id="login-form" class="auth-form" hidden>
+          <label>E-mail<input name="email" type="email" autocomplete="email" maxlength="254" required /></label>
+          <label>Senha<input name="password" type="password" autocomplete="current-password" maxlength="72" required /></label>
+          <button class="booking-submit" type="submit">Entrar</button>
+        </form>
+        <p class="form-message" id="auth-message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="booking-card booking-dashboard" id="booking-panel" hidden aria-labelledby="dashboard-title">
+        <p class="booking-eyebrow">BARBEARIA PORTUGA</p>
+        <div class="dashboard-heading">
+          <div>
+            <h1 id="dashboard-title">Seu próximo<br />momento é aqui.</h1>
+            <p class="booking-description" id="welcome-message"></p>
+          </div>
+          <button class="logout-button" id="logout-button" type="button">Sair</button>
+        </div>
+        <form id="service-form" class="auth-form appointment-form">
+          <label>Serviço
+            <select name="service" id="appointment-service" required>
+              <option value="">Carregando serviços…</option>
+            </select>
+          </label>
+        </form>
+        <section class="availability-picker" id="availability-picker" hidden aria-label="Escolha uma data e horário">
+          <div class="calendar-heading">
+            <h2 id="calendar-month"></h2>
+            <div class="calendar-navigation">
+              <button type="button" id="previous-month" aria-label="Mês anterior">‹</button>
+              <button type="button" id="next-month" aria-label="Próximo mês">›</button>
+            </div>
+          </div>
+          <div class="calendar-grid" id="calendar-grid" aria-label="Calendário de disponibilidade"></div>
+          <p class="calendar-status" id="calendar-status" role="status" aria-live="polite">Carregando disponibilidade…</p>
+          <div class="slot-picker">
+            <h3 id="selected-date-title">Selecione um dia disponível</h3>
+            <div class="slot-list" id="slot-list" aria-live="polite">
+              <p class="field-hint">Os horários livres aparecerão aqui.</p>
+            </div>
+          </div>
+        </section>
+        <form id="appointment-form" class="auth-form appointment-submit-form" hidden>
+          <input name="service" id="selected-service" type="hidden" />
+          <input name="appointmentAt" id="selected-appointment-at" type="hidden" />
+          <p class="selection-summary" id="selection-summary"></p>
+          <button class="booking-submit" type="submit">Confirmar agendamento</button>
+        </form>
+        <p class="form-message" id="appointment-message" role="status" aria-live="polite"></p>
+        <div class="appointments">
+          <h2>Seus agendamentos</h2>
+          <div id="appointment-list" aria-live="polite"><p class="field-hint">Carregando…</p></div>
+        </div>
+      </section>
+    </main>
+    <footer class="booking-footer">© <span id="current-year"></span> Barbearia Portuga</footer>
+  </body>
+</html>
