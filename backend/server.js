@@ -21,7 +21,15 @@ const app = express();
 
 const port = Number(process.env.PORT) || 3000;
 
-const frontendPath = path.join(__dirname, "..", "frontend");
+const frontendCandidates = [
+  process.env.FRONTEND_DIR ? path.resolve(process.env.FRONTEND_DIR) : null,
+  path.join(__dirname, "..", "frontend"),
+  path.join(process.cwd(), "frontend"),
+  path.join(__dirname, "frontend"),
+].filter(Boolean);
+const frontendPath = frontendCandidates.find((candidate) =>
+  fs.existsSync(path.join(candidate, "index.html"))
+) || frontendCandidates[0];
 
 const dataPath = process.env.DATA_DIR
   ? path.resolve(process.env.DATA_DIR)
