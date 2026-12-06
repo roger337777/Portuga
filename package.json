@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "description": "Site e API da Barbearia Portuga",
+  "workspaces": [
+    "backend"
+  ],
   "scripts": {
     "start": "npm --prefix backend start",
     "dev": "npm --prefix backend run dev"
