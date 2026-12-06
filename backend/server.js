@@ -181,7 +181,11 @@ app.use(
   helmet({
     contentSecurityPolicy: {
       directives: {
-        frameSrc: ["'self'", "https://maps.google.com"],
+        frameSrc: [
+          "'self'",
+          "https://maps.google.com",
+          "https://www.google.com",
+        ],
       },
     },
   })
